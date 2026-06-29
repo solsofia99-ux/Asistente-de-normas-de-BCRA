@@ -7,8 +7,18 @@ import { fileURLToPath } from "url";
 import { createClient } from "@supabase/supabase-js";
 import { Communication, ScraperLog, DbSchema, SmtpConfig } from "./src/types";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+let __filename = "";
+let __dirname = "";
+try {
+  if (typeof import.meta !== "undefined" && import.meta.url) {
+    __filename = fileURLToPath(import.meta.url);
+    __dirname = path.dirname(__filename);
+  } else {
+    __dirname = process.cwd();
+  }
+} catch (err) {
+  __dirname = process.cwd();
+}
 
 const DB_PATH = path.join(process.cwd(), "db.json");
 
